@@ -23,6 +23,8 @@ Arc Booster is a PHP extension aiming to speed up performance of Arcanist, and b
 
 Windows: Use PIE (`pie install mainframe98/arc_booster`), or download the prebuild Windows DLL from one of the releases. Then, add `extension=php_arc_booster.dll` to your `php.ini` file.
 
+Windows (Compile): See the section [Compiling on Windows](#compiling-on-windows), below.
+
 Unix (PIE): Run `pie install mainframe98/arc_booster` and add `extension=arc_booster.so` to `php.ini` file.
 
 Unix (Compile): Compile and install the extension as follows.
@@ -132,3 +134,16 @@ Alternatively, you can checkout this repository under `php-src/ext/` and compile
 
 Then run `make install` in this directory to make Arc Booster available to the PHP build.
 Finally, run `arc unit` with `<PREFIX>/bin/php -dextension=arc_booster.so arcanist/scripts/arcanist.php unit --no-coverage --everything`.
+
+### Compiling on Windows
+
+See [the PHP documentation](https://wiki.php.net/internals/windows/stepbystepbuild_sdk_2#building_pecl_extensions_with_phpize).
+The process is otherwise the same as on other platforms, except it uses `nmake` and `nmake test` does not recompile.
+
+## Release workflow
+
+* Update the version in `php_arc_booster.h`
+* Commit the changes
+* Tag using `git tag -a vX.X.X`
+* Push the commit and tag using `git push --follow-tags`
+* Create a release for that tag. A build job for the Windows DLLs will start automatically and attach them to the new release.
