@@ -1,4 +1,7 @@
 # Arc Booster
+![Packagist Version](https://img.shields.io/packagist/v/mainframe98/arc_booster)
+![Packagist Dependency Version](https://img.shields.io/packagist/dependency-v/mainframe98/arc_booster/php)
+![Packagist License](https://img.shields.io/packagist/l/mainframe98/arc_booster)
 
 Arc Booster is a PHP extension aiming to speed up performance of Arcanist, and by extension, Phorge. It does this by replacing function calls with existing PHP functions, newly added functions, or in some cases completely optimizing the function call away.
 
