@@ -38,11 +38,14 @@ var_dump(ArcBooster\utf8ize($s) === "\xEF\xBF\xBD\xEF\xBF\xBD\x28");
 
 var_dump(ArcBooster\utf8ize("A \xED\xA9\x98") === "A \xEF\xBF\xBD\xEF\xBF\xBD\xEF\xBF\xBD");
 
+var_dump(ArcBooster\utf8ize("\xF4\xBF\xBF\xBF") === "\xEF\xBF\xBD\xEF\xBF\xBD\xEF\xBF\xBD\xEF\xBF\xBD");
+
 ?>
 --EXPECT--
 string(0) ""
 string(0) ""
 string(16) "Some ASCII text."
+bool(true)
 bool(true)
 bool(true)
 bool(true)

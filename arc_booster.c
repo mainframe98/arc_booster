@@ -2033,7 +2033,7 @@ static bool validate_utf8_codepoints(const zend_string *str, size_t *codepoint_o
 			}
 			return false;
 		} else if (!only_bmp) {
-			if (chr > 0xF0 && chr <= 0xF4) {
+			if (chr > 0xF0 && chr < 0xF4) {
 				if ((*offset) + 1 >= ZSTR_LEN(str)) {
 					return false;
 				}
@@ -2072,6 +2072,36 @@ static bool validate_utf8_codepoints(const zend_string *str, size_t *codepoint_o
 				// The values 0x80-0x90 are not minimal representations.
 
 				if (chr >= 0x90 && chr <= 0xBF) {
+					(*offset)++;
+					if ((*offset) + 1 >= ZSTR_LEN(str)) {
+						return false;
+					}
+					chr = ZSTR_VAL(str)[(*offset) + 1];
+					if (chr >= 0x80 && chr <= 0xBF) {
+						(*offset)++;
+						if ((*offset) + 1 >= ZSTR_LEN(str)) {
+							return false;
+						}
+						chr = ZSTR_VAL(str)[(*offset) + 1];
+						if (chr >= 0x80 && chr <= 0xBF) {
+							(*offset)++;
+							continue;
+						}
+						// Backtrack. The previous character is valid for the sequence,
+						// but the sequence is incomplete. phutil_utf8ize considers this four invalid codepoints.
+						(*offset)--;
+					}
+					// Backtrack. The previous character is valid for the sequence,
+					// but the sequence is incomplete. phutil_utf8ize considers this three invalid codepoints.
+					(*offset)--;
+				}
+			} else if (chr == 0xF4) {
+				if ((*offset) + 1 >= ZSTR_LEN(str)) {
+					return false;
+				}
+				chr = ZSTR_VAL(str)[(*offset) + 1];
+
+				if (chr >= 0x80 && chr <= 0x8F) {
 					(*offset)++;
 					if ((*offset) + 1 >= ZSTR_LEN(str)) {
 						return false;
