@@ -13,6 +13,7 @@ Arc Booster is a PHP extension aiming to speed up performance of Arcanist, and b
 * [Limitations](#limitations)
 * [Applied Changes](#applied-changes)
 * [Compiling PHP for debugging/running unit tests](#compiling-php-for-debuggingrunning-unit-tests)
+* [Release workflow](#release-workflow)
 
 ## Requirements
 
